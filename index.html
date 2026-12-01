@@ -338,6 +338,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .wp-list{list-style:none;display:grid;gap:7px;font-size:15px;color:var(--ink)}
 .wp-go{display:flex;justify-content:center;width:100%;margin-top:18px;background:var(--green);color:#fff;font-size:17px;padding:15px}
 .wp-note{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+.wp-alt{margin-top:12px;background:var(--bg-2);border-radius:14px;padding:10px 14px;font-size:13px;color:var(--ink)}
+.wp-alt ol{margin:6px 0 0 18px;display:grid;gap:4px}
+.wp-copy{border:1.5px solid var(--brand);background:var(--card);color:var(--brand);font:inherit;font-weight:800;border-radius:999px;padding:3px 10px;cursor:pointer}
 .wp-later{display:block;margin:8px auto 0;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline}
 .float-reg{position:fixed;left:16px;bottom:16px;z-index:35;background:var(--green);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.2);font-size:15px}
 .float-reg:hover{filter:brightness(1.05)}
@@ -837,6 +840,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </ul>
     <a href="#" class="btn wp-go js-reg" id="wpGo">Hoziroq ro'yxatdan o'tish →</a>
     <p class="wp-note">Faberlic'ning rasmiy sahifasi ochiladi. Taklif qilgan odam raqami <b>706247875</b> o'zi yozilgan bo'ladi — uni o'zgartirmang.</p>
+    <div class="wp-alt">
+      <b>Sahifa ochilmasa:</b>
+      <ol>
+        <li>Raqamni nusxalang: <button class="wp-copy" id="wpCopy">706247875 📋</button></li>
+        <li>Telefoningizdagi <b>Chrome</b> yoki <b>Safari</b>'da <b>faberlic.com</b> saytini oching → <b>«Регистрация»</b></li>
+        <li><b>«Номер или телефон пригласившего»</b> qatoriga raqamni qo'ying.</li>
+      </ol>
+    </div>
     <button class="wp-later" id="wpLater">Keyinroq</button>
   </div>
 </div>
@@ -873,7 +884,7 @@ const CONFIG = {
   telefon: "+998904119888",       // telefon (Telegram ham shu raqamga ulangan)
   telegramKanal: "flbarno",       // Telegram kanal
   instagram: "barno__fl",         // Instagram username, @ belgisisiz
-  royxat: "https://faberlic.com/register?sponsornumber=706247875&lang=ru&r=1000034185670", // jamoaga ro'yxatdan o'tish havolasi
+  royxat: "https://faberlic.com/uz/ru/register?sponsornumber=706247875", // jamoaga ro'yxatdan o'tish havolasi (to'g'ridan-to'g'ri)
   taplink: "https://taplink.cc/flbarno",
   surat: "men.jpg",               // suratingiz fayli, masalan "men.jpg" (shu papkaga qo'ying)
   valyuta: "so'm",
@@ -1152,6 +1163,7 @@ katalogYukla();
   pop.addEventListener("click", e => { if (e.target === pop) yop(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) yop(); });
   $("#wpGo").addEventListener("click", () => { pop.hidden = true; });
+  $("#wpCopy").onclick = () => { const t = "706247875"; const ok = () => { $("#wpCopy").textContent = "Nusxalandi ✓"; }; try { navigator.clipboard.writeText(t).then(ok, () => prompt("Raqamni nusxalang:", t)); } catch (_) { prompt("Raqamni nusxalang:", t); } };
   if (Date.now() - oxirgi > KUN && !/[?&]taklif=0/.test(location.search)) setTimeout(() => { if ($("#viewer").hidden) pop.hidden = false; }, 4000);
 })();
 

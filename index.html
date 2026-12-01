@@ -362,6 +362,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .assort span{display:block;opacity:.95;margin-top:6px;font-size:15px}
 .assort span b{display:inline;font-size:inherit}
 @media (max-width:560px){.assort{flex-direction:column;align-items:flex-start;gap:6px}}
+.card-link{display:block;text-decoration:none;color:inherit;border-color:color-mix(in srgb,var(--green) 45%,transparent);transition:transform .15s}
+.card-link:hover{transform:translateY(-3px)}
+.card-cta{display:inline-block;margin-top:12px;color:var(--green);font-weight:800;font-size:14.5px}
+.reg-inline{color:var(--green)}
 .narx-info{margin-top:10px;font-size:13.5px;color:var(--green);font-weight:600}
 .soldout{opacity:.55}
 .soldout .pimg img{filter:grayscale(1)}
@@ -479,7 +483,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a href="#xarid" class="choice reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div><b>Xarid qilaman</b><span>Katalogdan tanlab, Telegram orqali buyurtma bering</span></a>
         <a href="#mijozlar" class="choice reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div><b>Doimiy mijozman</b><span>Shu oy takliflari va buyurtmani takrorlash</span></a>
         <a href="#qaytish" class="choice reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg></div><b>Qaytmoqchiman</b><span>Avval xarid qilganmisiz? Sizga sovg'a tayyor</span></a>
-        <a href="#hamkor" class="choice reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M19 8v6M16 11h6"/></svg></div><b>Hamkor bo'laman</b><span>Uydan ishlab, o'z daromadingizni yarating</span></a>
+        <a href="#hamkor" class="choice reveal js-reg"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M19 8v6M16 11h6"/></svg></div><b>Hamkor bo'laman</b><span>Uydan ishlab, o'z daromadingizni yarating</span></a>
       </div>
     </div>
   </section>
@@ -522,7 +526,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <h3>Yangi xaridorlar uchun: tush va atir <em>sovg'aga!</em></h3>
           <p class="promo-price"><s>306 900 so'm</s> <b>atigi 200 so'mga</b></p>
           <ol class="promo-steps">
-            <li><b>Ro'yxatdan o'ting</b> — faberlic.com saytida (men yordam beraman) va <b>20% chegirma</b> oling.</li>
+            <li><a href="#" class="js-reg reg-inline"><b>Ro'yxatdan o'ting</b></a> — faberlic.com saytida (men yordam beraman) va <b>20% chegirma</b> oling.</li>
             <li><b>Buyurtma bering</b> — 23-noyabrdan 6-dekabrgacha katalog narxlarida <b>375 000 so'mdan</b> ortiq xarid qiling va to'lang.</li>
             <li><b>Sovg'ani oling</b> — keyingi katalogda <b>275 000 so'mdan</b> ortiq buyurtmaga (avtobuyurtmasiz) Say Bonjour tushi (56876) va Beauty Cafe Caprice ayollar atiri (3015) atigi 200 so'mga qo'shiladi.</li>
           </ol>
@@ -688,7 +692,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2>Faberlic bilan o'z daromadingizni yarating</h2>
       <p class="lead">Uydan, o'zingizga qulay vaqtda ishlang. Tajriba shart emas — men sizni bosqichma-bosqich o'rgataman.</p>
       <div class="grid g3">
-        <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><h3>Barcha mahsulotlarga 20% chegirma</h3><p>Ro'yxatdan o'tganingizdan so'ng katalogdagi mahsulotlarga 20% chegirmaga ega bo'lasiz — o'zingiz va oilangiz uchun xaridlar ancha arzon tushadi.</p></div>
+        <a href="#" class="card reveal js-reg card-link"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><h3>Barcha mahsulotlarga 20% chegirma</h3><p>Ro'yxatdan o'tganingizdan so'ng katalogdagi mahsulotlarga 20% chegirmaga ega bo'lasiz — o'zingiz va oilangiz uchun xaridlar ancha arzon tushadi.</p><span class="card-cta">Ro'yxatdan o'tib, 20% chegirma olish →</span></a>
         <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Erkin jadval, kichik sarmoya</h3><p>Qachon va qancha ishlashingizni o'zingiz hal qilasiz. MLM biznesida kichkina sarmoya bilan boshlaysiz, daromadingizga esa yuqori chegara qo'yilmagan — natija faqat sizning harakatingiz va jamoangizga bog'liq.</p></div>
         <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Faqat telefon kerak</h3><p>Instagram, Telegram va boshqa ijtimoiy tarmoqlarda faol bo'lib, mijozlar bilan yaqin hamkorlikda ularning xaridlarini amalga oshirasiz. Do'kon yoki ofis shart emas.</p></div>
       </div>

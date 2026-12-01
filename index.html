@@ -366,6 +366,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .card-link:hover{transform:translateY(-3px)}
 .card-cta{display:inline-block;margin-top:12px;color:var(--green);font-weight:800;font-size:14.5px}
 .reg-inline{color:var(--green)}
+.form-msg{margin:0;padding:10px 14px;border-radius:12px;font-weight:700;font-size:14.5px;text-align:center}
+.form-msg.ok{background:color-mix(in srgb,var(--green) 15%,var(--card));color:var(--green)}
+.form-msg.err{background:color-mix(in srgb,var(--brand) 12%,var(--card));color:var(--brand)}
 .narx-info{margin-top:10px;font-size:13.5px;color:var(--green);font-weight:600}
 .soldout{opacity:.55}
 .soldout .pimg img{filter:grayscale(1)}
@@ -788,7 +791,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </div>
         <form id="contactForm">
           <label>Ismingiz<input name="ism" required placeholder="Masalan: Dilnoza"></label>
-          <label>Telefon raqamingiz<input name="tel" type="tel" required placeholder="+998 __ ___ __ __"></label>
+          <label>Telefon raqamingiz<input name="tel" type="tel" required value="+998 " placeholder="+998 90 123 45 67" inputmode="tel" autocomplete="tel"></label>
           <label>Shahringiz<input name="shahar" placeholder="Masalan: Toshkent"></label>
           <label>Maqsadingiz
             <select name="maqsad" id="goal">
@@ -799,8 +802,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             </select>
           </label>
           <label>Izoh (ixtiyoriy)<textarea name="izoh" placeholder="Savolingiz yoki kerakli mahsulot"></textarea></label>
-          <button class="btn btn-primary" type="submit">Telegram orqali yuborish</button>
-          <small>Tugmani bossangiz, xabaringiz nusxalanadi va Telegram ochiladi — chatga joylab yuboring.</small>
+          <button class="btn btn-primary" type="submit" id="formBtn">Arizani yuborish</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite" hidden></p>
+          <small>Arizangiz menga yetib keladi va tez orada siz bilan bog'lanaman.</small>
         </form>
       </div>
     </div>
@@ -1069,10 +1073,29 @@ $("#sendOrder").onclick = () => {
 };
 
 /* aloqa formasi */
-$("#contactForm").addEventListener("submit", e => {
+/* Ariza formasi -> Google Sheets ("Biznes raqamlari" / "Lidlar") */
+const SHEETS_URL = "https://script.google.com/macros/s/AKfycbxTDSYQdk8zMUjCbLX5z3fAJiKvVLm_5GZMLUO1BBLOtiK5bSVXcAZXdBR4Q3pLY-80/exec";
+const formXabar = (matn, ok) => { const m = $("#formMsg"); m.hidden = false; m.textContent = matn; m.className = "form-msg " + (ok ? "ok" : "err"); };
+$("#contactForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const f = new FormData(e.target);
-  openTg(`Assalomu alaykum!\nMaqsad: ${f.get("maqsad")}\nIsm: ${f.get("ism")}\nTelefon: ${f.get("tel")}\nShahar: ${f.get("shahar") || "-"}` + (f.get("izoh") ? `\nIzoh: ${f.get("izoh")}` : ""));
+  const form = e.target, f = new FormData(form), btn = $("#formBtn");
+  const ism = (f.get("ism") || "").trim();
+  const tel = (f.get("tel") || "").replace(/[\s\-()]/g, "");
+  if (!ism) { formXabar("Iltimos, ismingizni yozing.", false); form.ism.focus(); return; }
+  if (!/^\+998\d{9}$/.test(tel)) { formXabar("Telefon raqamini +998 bilan to'liq yozing, masalan: +998 90 123 45 67", false); form.tel.focus(); return; }
+  const qismlar = [`Maqsad: ${f.get("maqsad")}`];
+  if ((f.get("shahar") || "").trim()) qismlar.push(`Shahar: ${f.get("shahar").trim()}`);
+  if ((f.get("izoh") || "").trim()) qismlar.push(f.get("izoh").trim());
+  const data = new URLSearchParams({ ism, telefon: tel, izoh: qismlar.join(" · ") });
+  if (!navigator.onLine) { formXabar("Internetni tekshirib, qayta urinib ko'ring.", false); return; }
+  btn.disabled = true; btn.textContent = "Yuborilmoqda…";
+  try {
+    await fetch(SHEETS_URL, { method: "POST", mode: "no-cors", body: data });
+    formXabar("Rahmat! Tez orada bog'lanamiz.", true);
+    form.reset(); form.tel.value = "+998 ";
+  } catch (_) {
+    formXabar("Internetni tekshirib, qayta urinib ko'ring.", false);
+  } finally { btn.disabled = false; btn.textContent = "Arizani yuborish"; }
 });
 /* #hamkor yoki #jamoa havolasidan kelganda formadagi maqsadni moslash */
 $$('a[href="#hamkor"]').forEach(a => a.addEventListener("click", () => $("#goal").selectedIndex = 2));

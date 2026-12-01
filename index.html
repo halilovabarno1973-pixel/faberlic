@@ -915,7 +915,9 @@ $$(".js-tg").forEach(a => { a.href = "https://t.me/" + CONFIG.telegramKanal; a.t
 $$(".js-ig").forEach(a => { a.href = "https://instagram.com/" + CONFIG.instagram; a.target = "_blank"; a.rel = "noopener"; });
 const ext = (sel, url) => $$(sel).forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
 ext(".js-tg-channel", "https://t.me/" + CONFIG.telegramKanal);
-ext(".js-reg", CONFIG.royxat);
+/* Ro'yxatdan o'tish o'sha oynaning o'zida ochiladi: Instagram/Telegram ichidagi brauzerlar yangi oynani bloklab, "qotib qolgandek" ko'rinadi */
+$$(".js-reg").forEach(a => { a.href = CONFIG.royxat; a.removeAttribute("target"); a.removeAttribute("rel");
+  a.addEventListener("click", e => { e.preventDefault(); try { localStorage.setItem("hamkorTaklif", Date.now()); } catch (_) {} location.href = CONFIG.royxat; }); });
 ext(".js-taplink", CONFIG.taplink);
 $$(".js-tel").forEach(a => a.href = "tel:" + CONFIG.telefon);
 $$(".js-tel-text").forEach(e => e.textContent = fmtTel(CONFIG.telefon));
@@ -1149,7 +1151,7 @@ katalogYukla();
   $("#wpClose").onclick = yop; $("#wpLater").onclick = yop;
   pop.addEventListener("click", e => { if (e.target === pop) yop(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) yop(); });
-  $("#wpGo").addEventListener("click", () => setTimeout(yop, 300));
+  $("#wpGo").addEventListener("click", () => { pop.hidden = true; });
   if (Date.now() - oxirgi > KUN && !/[?&]taklif=0/.test(location.search)) setTimeout(() => { if ($("#viewer").hidden) pop.hidden = false; }, 4000);
 })();
 
